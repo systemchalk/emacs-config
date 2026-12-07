@@ -142,6 +142,12 @@
   :bind (("M-$"   . jinx-correct)
          ("C-M-$" . jinx-languages)))
 
+;; Make sure Markdown footnotes still get checked
+(with-eval-after-load 'jinx
+  (setf (alist-get 'markdown-mode jinx-exclude-faces)
+        (remq 'markdown-url-face
+              (alist-get 'markdown-mode jinx-exclude-faces))))
+
 ;;;; Packages -- Appearance
 
 (use-package ef-themes)
